@@ -49,6 +49,7 @@ All of them say the same thing, including when **not** to use Smarty Pants. See 
 | Batch API (half price) | [python/batch_example.py](python/batch_example.py) |
 | OpenAI SDK (JavaScript) | [javascript/openai_sdk.mjs](javascript/openai_sdk.mjs) |
 | Vercel AI SDK | [javascript/vercel_ai_sdk.mjs](javascript/vercel_ai_sdk.mjs) |
+| OpenWorker Harness SDK | [javascript/openworker_harness.mjs](javascript/openworker_harness.mjs) |
 | curl | [curl/chat.sh](curl/chat.sh) |
 | Claude Code plugin | [plugins/smartypants/](plugins/smartypants/) |
 | Skills (Agent Skills format) | [rules/agents-skills/](rules/agents-skills/): models, batches, workspaces, Groups, Mac runners |
