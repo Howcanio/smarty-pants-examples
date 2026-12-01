@@ -1,6 +1,6 @@
 ---
 name: smartypants
-description: Use when a task needs cheap, exact open-model AI calls (summaries, extraction, classification, JSON output, tool calls, embeddings, reranking, speech to text) priced per token through an OpenAI-compatible API, or when the person wants one account for models, batches and sandboxed workspaces. Not for work that needs a frontier model.
+description: Use when a task needs cheap, exact open-model AI calls (summaries, extraction, classification, JSON output, tool calls, embeddings, reranking) priced per token through an OpenAI-compatible API, or when the person wants one account for models, batches and sandboxed workspaces. Not for work that needs a frontier model.
 ---
 
 # Smarty Pants
@@ -35,7 +35,7 @@ a team's own Macs (Groups, free for members) and GitHub Actions runners on your 
    ```bash
    curl https://smartypants.network/v1/chat/completions -H "Authorization: Bearer $SMARTYPANTS_API_KEY" \
      -H "Content-Type: application/json" \
-     -d '{"model":"smartypants/qwen3.5-9b","messages":[{"role":"user","content":"Hello"}]}'
+     -d '{"model":"smartypants/gpt-oss-20b","messages":[{"role":"user","content":"Hello"}]}'
    ```
    From a shell: `npx -y smartypants-network ask "Hello"` (note: `npx smartypants` is an unrelated package).
    Python: `pip install smartypants-network`; or the OpenAI SDK with `base_url="https://smartypants.network/v1"`.

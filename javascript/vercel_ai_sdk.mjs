@@ -7,5 +7,5 @@ const smartypants = createOpenAICompatible({
   baseURL: 'https://smartypants.network/v1',
   apiKey: process.env.SMARTYPANTS_API_KEY,
 });
-const { text } = await generateText({ model: smartypants('smartypants/qwen3.5-9b'), prompt: 'Name three uses for embeddings.' });
+const { text } = await generateText({ model: smartypants('smartypants/gpt-oss-20b'), prompt: 'Name three uses for embeddings.' });
 console.log(text);
