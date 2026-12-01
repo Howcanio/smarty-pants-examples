@@ -2,7 +2,7 @@
 import os
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 
-llm = ChatOpenAI(model="smartypants/qwen3.5-9b", base_url="https://smartypants.network/v1",
+llm = ChatOpenAI(model="smartypants/gpt-oss-20b", base_url="https://smartypants.network/v1",
                  api_key=os.environ["SMARTYPANTS_API_KEY"], max_retries=3)
 print(llm.invoke("Summarize: Macs can serve open models.").content)
 

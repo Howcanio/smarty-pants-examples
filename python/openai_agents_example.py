@@ -6,5 +6,5 @@ from agents import Agent, Runner, OpenAIChatCompletionsModel, set_tracing_disabl
 set_tracing_disabled(True)   # tracing would need an OpenAI key
 client = AsyncOpenAI(base_url="https://smartypants.network/v1", api_key=os.environ["SMARTYPANTS_API_KEY"])
 agent = Agent(name="helper", instructions="Answer in one short paragraph.",
-              model=OpenAIChatCompletionsModel(model="smartypants/qwen3.5-9b", openai_client=client))
+              model=OpenAIChatCompletionsModel(model="smartypants/gpt-oss-20b", openai_client=client))
 print(Runner.run_sync(agent, "What is an exact model build?").final_output)
