@@ -20,7 +20,7 @@ inputs:
     description: Files or folders (space or comma separated) holding JUnit .xml or test .log output.
     required: true
   status:
-    description: "Pass `${{ job.status }}`. On success an existing comment is edited to say tests pass; none is created."
+    description: "Pass the job status (job.status in an expression). On success an existing comment is edited to say tests pass; none is created."
     default: failure
   title:
     description: Heading used when tests failed.
