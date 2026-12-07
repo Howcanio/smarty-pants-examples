@@ -107,6 +107,24 @@ jobs:
           github-token: ${{ secrets.SMARTYPANTS_RUNNER_TOKEN }}   # fine-grained: Administration + Webhooks, read and write
 ```
 
+**Move all your Mac jobs with one variable.** [`runner-switch/switch.mjs`](runner-switch/switch.mjs) rewrites
+`runs-on: macos-*` to `runs-on: ${{ fromJSON(vars.CI_RUNNER || '"macos-15"') }}`. Then
+`gh variable set CI_RUNNER --body '["self-hosted","smartypants-macos"]'` sends jobs to your Macs and
+`gh variable delete CI_RUNNER` sends them back to GitHub. Not for iOS simulator jobs yet (the Mac VM has no iOS platform),
+public repos or fork PRs (refused). Keep `timeout-minutes` on every job: a job nobody takes waits.
+
+**Failing tests on the pull request.** [`ci-report/`](ci-report/action.yml) comments the failing tests (JUnit XML,
+`xcodebuild` and `swift test` logs) on the PR, updated in place. Works on any runner; never fails the job.
+
+```yaml
+permissions: { contents: read, pull-requests: write }
+steps:
+  # ...your tests...
+  - uses: Howcanio/smarty-pants-examples/ci-report@v1
+    if: always()
+    with: { results: build/test-results, status: "${{ job.status }}" }
+```
+
 ## Command line and packages
 
 ```bash
