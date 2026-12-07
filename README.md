@@ -91,7 +91,7 @@ Listed in the official MCP Registry as `network.smartypants/smartypants`.
 [`job/`](job/action.yml). Whole jobs are open to our own account first; other keys get a clear refusal until they open.
 
 **Mac runners on your own Macs (beta).** Link the repository once with [`mac-runners/`](mac-runners/action.yml), then
-any job with `runs-on: [self-hosted, smartypants-macos]` runs in a fresh macOS VM on your own Macs (or your Group's),
+any job with `runs-on: [self-hosted, smartypants-macos]` runs in a fresh macOS VM on your own Macs (or your company's own Macs in a Group),
 free there. Each VM runs one job and is thrown away ([example](.github/workflows/smartypants-mac.yml)).
 
 ```yaml

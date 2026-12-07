@@ -1,5 +1,5 @@
 # Smarty Pants Mac runners (beta): link this repository so jobs with `runs-on: [self-hosted, smartypants-macos]`
-# run in a fresh macOS VM on your own Macs (or your Group's), free there and with no GitHub minutes used.
+# run in a fresh macOS VM on your own Macs (or your company's own Macs in a Group), free there and with no GitHub minutes used.
 # Each VM runs one job and is thrown away. Run this once, by hand, from a small workflow:
 #
 #   on: workflow_dispatch
@@ -32,7 +32,7 @@ inputs:
     description: owner/name to link. Defaults to this repository.
     default: ""
   where:
-    description: "'mine' for your own Macs, or a Group id to use that Group's Macs."
+    description: "'mine' for your own Macs, or a Group id to use that Group's Macs, which must be your company's own."
     default: mine
   minutes:
     description: Longest a job may run on a Mac, in minutes (up to 120).
