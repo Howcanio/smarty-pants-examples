@@ -6,7 +6,7 @@ description: Use when a GitHub Actions workflow needs macOS (Xcode, Swift, iOS o
 # GitHub Actions runners on your own Macs (beta)
 
 Every job whose `runs-on` names `smartypants-macos` gets a fresh macOS VM on one of the person's own Macs (or their
-Group's). The VM runs that one job and is thrown away; nothing is kept between jobs. `smartypants-linux` gives a fresh
+company's own Macs in a Group). The VM runs that one job and is thrown away; nothing is kept between jobs. `smartypants-linux` gives a fresh
 Ubuntu 24.04 arm64 VM with Docker where the account has it. It is free on the person's own and Group Macs, and it
 uses no GitHub minutes. By Apple's macOS licence these runners only ever use the person's own or Group Macs, never
 strangers' Macs.
