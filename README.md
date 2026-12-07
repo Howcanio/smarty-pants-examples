@@ -13,6 +13,14 @@ Base URL `https://smartypants.network/v1`, key `Authorization: Bearer $SMARTYPAN
 https://smartypants.network/api; new accounts get $10 of credit). Models, prices, context sizes and `is_ready`:
 `GET https://smartypants.network/v1/models`.
 
+## Questions this answers
+
+- *What does a Qwen or gpt-oss API cost?* Listed prices, 7 Dec 2026, per million tokens (input / output): gpt-oss-20b $0.03 / $0.15, Qwen3.5 9B $0.10 / $0.15, Qwen3.6 35B-A3B $0.10 / $0.925, Qwen3.8 27B $0.21 / $2.10. Batches cost half. Some sellers on OpenRouter list lower prices: see the [price comparison](https://smartypants.network/guides/qwen-api-prices/) and [Smarty Pants vs. OpenRouter](https://smartypants.network/compare/smarty-pants-vs-openrouter/).
+- *Drop-in for the OpenAI SDK?* Change `base_url` and the key; see [python/openai_sdk.py](python/openai_sdk.py).
+- *MCP server for open models?* `https://smartypants.network/mcp`, no sign-in for model search and prices. Guide: [MCP server for open models](https://smartypants.network/guides/mcp-server-for-open-models/).
+- *Run AI on Macs my team already owns?* Put them in a Group: members use them free (Group sign-up is invite only for now).
+- *Is it safe?* [Is Smarty Pants safe to use?](https://smartypants.network/guides/is-smarty-pants-safe/)
+
 ## Install for your agent
 
 | Agent | How |
