@@ -1,0 +1,40 @@
+# Smarty Pants CI report: a pull-request comment that lists the failing tests, updated in place on every run.
+# Add as the LAST step of a test job, with `if: always()`:
+#
+#   - uses: Howcanio/smarty-pants-examples/ci-report@v1
+#     if: always()
+#     with:
+#       results: build/test-results     # JUnit .xml files and/or xcodebuild / swift test .log files
+#       status: ${{ job.status }}
+#
+# Works on any runner (GitHub's or your own Macs). Needs `permissions: pull-requests: write` on the job.
+# It never fails your job; on a fork PR (read-only token) it prints the report in the job log instead.
+name: Smarty Pants CI report
+description: "Comment the failing tests on the pull request (JUnit XML, xcodebuild and swift test logs)."
+author: Howcan (Smarty Pants)
+branding:
+  icon: alert-triangle
+  color: green
+inputs:
+  results:
+    description: Files or folders (space or comma separated) holding JUnit .xml or test .log output.
+    required: true
+  status:
+    description: "Pass `${{ job.status }}`. On success an existing comment is edited to say tests pass; none is created."
+    default: failure
+  title:
+    description: Heading used when tests failed.
+    default: Tests failed
+  token:
+    description: Token that may comment on the pull request.
+    default: ${{ github.token }}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        IN_RESULTS: ${{ inputs.results }}
+        IN_STATUS: ${{ inputs.status }}
+        IN_TITLE: ${{ inputs.title }}
+        IN_TOKEN: ${{ inputs.token }}
+      run: node "$GITHUB_ACTION_PATH/report.mjs" || true
