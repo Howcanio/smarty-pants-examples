@@ -1,0 +1,10 @@
+# Keeps the full-SHA pins in .github/workflows up to date: one weekly pull request, reviewed like any other.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
