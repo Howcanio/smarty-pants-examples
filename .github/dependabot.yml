@@ -1,10 +1,15 @@
-# Keeps the full-SHA pins in .github/workflows up to date: one weekly pull request, reviewed like any other.
+# Keeps the full-SHA pins in .github/workflows current: one weekly pull request for minor and patch updates.
+# Major jumps (checkout 4 -> 7 and similar) are done by hand, one action at a time, so a runtime or breaking
+# change never lands in 90 workflows at once.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       actions:
         patterns: ["*"]
