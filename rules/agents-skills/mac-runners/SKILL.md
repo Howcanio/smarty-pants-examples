@@ -1,6 +1,6 @@
 ---
 name: mac-runners
-description: Use when a GitHub Actions workflow needs macOS (Xcode, Swift, iOS or Mac builds) or Linux arm64 runners and the person owns Apple Silicon Macs; Smarty Pants runs each job in a fresh VM on their own or their Group's Macs, free there, instead of paid GitHub macOS minutes.
+description: Use when a GitHub Actions workflow needs macOS (Xcode, Swift, iOS or Mac builds) or Linux arm64 runners and the person owns Apple Silicon Macs; SomeNodes runs each job in a fresh VM on their own or their Group's Macs, free there, instead of paid GitHub macOS minutes.
 ---
 
 # GitHub Actions runners on your own Macs (beta)
@@ -17,7 +17,7 @@ strangers' Macs.
 2. Link the repository, either with the Action (`Howcanio/smarty-pants-examples/mac-runners@v1`, see its README) or
    directly:
    ```bash
-   curl https://smartypants.network/v1/github-runners -H "Authorization: Bearer $SMARTYPANTS_API_KEY" \
+   curl https://api.somenodes.com/v1/github-runners -H "Authorization: Bearer $SOMENODES_API_KEY" \
      -H "Content-Type: application/json" -d '{"repo":"owner/name","token":"'"$GITHUB_RUNNER_TOKEN"'","where":"mine"}'
    ```
    Use `"where": {"group": "GROUP_ID"}` for a Group's Macs. Without the webhook permission the answer gives a webhook
@@ -35,4 +35,4 @@ strangers' Macs.
 - The token is kept encrypted on the site and never goes to a Mac. Never paste it into chat or a file; read it from
   an environment variable or a repository secret.
 
-Docs: https://smartypants.network/docs/agents
+Docs: https://somenodes.com/docs/agents

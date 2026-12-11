@@ -1,6 +1,6 @@
-# Smarty Pants rule pack for coding agents
+# SomeNodes rule pack for coding agents
 
-The same short, honest guidance for every coding agent: when Smarty Pants fits, how to call it, what it costs and
+The same short, honest guidance for every coding agent: when SomeNodes fits, how to call it, what it costs and
 what not to send. Copy the file for your agent into your project. Nothing here runs by itself or changes your code.
 
 | Agent | Copy | To |

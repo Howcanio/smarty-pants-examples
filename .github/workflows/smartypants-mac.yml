@@ -1,6 +1,6 @@
-name: Mac check on Smarty Pants
+name: Mac check on SomeNodes
 
-# Runs on a fresh macOS VM on one of our own Macs, through Smarty Pants GitHub Mac runners
+# Runs on a fresh macOS VM on one of our own Macs, through SomeNodes GitHub Mac runners
 # (free on your own or your Group's Macs). It runs by itself each night and whenever this file
 # changes on main; you can also start it from the Actions tab. A self-hosted job uses no GitHub minutes.
 on:

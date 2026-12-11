@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Smarty Pants runner switch: make every macOS job pick its runner from ONE repo variable, then flip it from the terminal.
+// SomeNodes runner switch: make every macOS job pick its runner from ONE repo variable, then flip it from the terminal.
 //   node switch.mjs                       show which workflow lines would change (changes nothing)
 //   node switch.mjs --write               rewrite `runs-on: macos-*` to the one-line switch
 //   gh variable set CI_RUNNER --body '["self-hosted","smartypants-macos"]'   # jobs go to your Macs

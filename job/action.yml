@@ -1,22 +1,22 @@
-# Smarty Pants job as a GitHub test step (report card goal 58).
+# SomeNodes job as a GitHub test step (report card goal 58).
 # Runs one whole job in a sealed Linux workspace on an idle Mac: your checked-out code (or a repo URL,
-# or a saved setup), an optional setup command, an optional Claude Code task on Smarty Pants models,
+# or a saved setup), an optional setup command, an optional Claude Code task on SomeNodes models,
 # your tests, and the files you want back. The step summary shows each step; with upload: true the
 # logs, changes and files are kept as a workflow artifact. The step fails when the job fails.
-# Whole jobs are open to Smarty Pants' own account first; other keys get a clear refusal until they open.
+# Whole jobs are open to SomeNodes' own account first; other keys get a clear refusal until they open.
 # Use it from any repository:
 #
 #   - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 #   - uses: Howcanio/smarty-pants-examples/job@v1
 #     with:
-#       api-key: ${{ secrets.SMARTYPANTS_API_KEY }}
+#       api-key: ${{ secrets.SOMENODES_API_KEY }}
 #       setup: npm ci
 #       test: npm test
-name: Smarty Pants job
+name: SomeNodes job
 description: Run your tests (and optionally a coding task) in a sealed workspace on an idle Mac, billed per second.
 inputs:
   api-key:
-    description: A Smarty Pants account key (keep it in a repository secret).
+    description: A SomeNodes account key (keep it in a repository secret).
     required: true
   dir:
     description: Folder to send (packed without .git and node_modules, 64 MiB at most). Ignored with repo or from.
@@ -31,7 +31,7 @@ inputs:
     description: Shell command run first, e.g. npm ci.
     default: ""
   task:
-    description: Optional task for Claude Code on Smarty Pants models; its changes come back as changes.patch.
+    description: Optional task for Claude Code on SomeNodes models; its changes come back as changes.patch.
     default: ""
   test:
     description: Shell command for the tests, e.g. npm test.
