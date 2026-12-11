@@ -1,4 +1,4 @@
-// Runs `smartypants job` for the Smarty Pants GitHub step (goal 58) and turns its result into
+// Runs `smartypants job` for the SomeNodes GitHub step (goal 58) and turns its result into
 // step outputs and a step summary. Inputs arrive in IN_* environment variables, never through a shell.
 import { spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdtempSync, readFileSync } from "node:fs";
@@ -30,13 +30,13 @@ export function summary(r) {
   const rows = r.steps.map((s) => `| ${s.name}${s.lost ? " (Mac lost)" : ""} | ${s.exitCode ?? "none"} | ${s.seconds} s |`).join("\n");
   const models = r.inferenceUsage?.spentMicros ? ` + models $${(r.inferenceUsage.spentMicros / 1e6).toFixed(6)}` : "";
   const files = r.files?.names?.length ? `\nFiles brought back: ${r.files.names.slice(0, 20).map((n) => `\`${n}\``).join(", ")}\n` : "";
-  return `### Smarty Pants job: ${r.passed ? "passed" : `failed at ${r.failedStep}`}\n\n`
+  return `### SomeNodes job: ${r.passed ? "passed" : `failed at ${r.failedStep}`}\n\n`
     + `| Step | Exit code | Time |\n|---|---|---|\n${rows}\n\n`
     + `${r.seconds} s in all, cost $${cost}${models}${r.retries ? `, picked up on another Mac ${r.retries} time(s)` : ""}. Workspace \`${r.workspaceId}\`.\n${files}`;
 }
 
 function main(env) {
-  if (!env.SMARTYPANTS_API_KEY) { console.error("api-key is empty: add a SMARTYPANTS_API_KEY repository secret"); return 2; }
+  if (!env.SMARTYPANTS_API_KEY) { console.error("api-key is empty: add a SOMENODES_API_KEY repository secret"); return 2; }
   console.log(`::add-mask::${env.SMARTYPANTS_API_KEY}`);
   const output = (k, v) => env.GITHUB_OUTPUT && appendFileSync(env.GITHUB_OUTPUT, `${k}=${String(v).replace(/\n/g, " ")}\n`);
   const out = mkdtempSync(join(env.RUNNER_TEMP || tmpdir(), "smartypants-job-"));

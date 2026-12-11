@@ -1,9 +1,9 @@
 ---
-description: Estimate what a task would cost on Smarty Pants models, live and as a half-price batch
+description: Estimate what a task would cost on SomeNodes models, live and as a half-price batch
 argument-hint: "[what you plan to run, e.g. 'summarize 2,000 support emails']"
 ---
 
-Estimate the cost of this work on Smarty Pants: $ARGUMENTS
+Estimate the cost of this work on SomeNodes: $ARGUMENTS
 
 1. Work out roughly how many requests, input tokens and output tokens it needs. Say your assumptions.
 2. Use the `estimate_cost` and `find_model` tools from the `smartypants` MCP server (no sign-in needed) to price it on

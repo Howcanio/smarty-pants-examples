@@ -1,5 +1,5 @@
 # Example: summarize each pull request's diff with an open model.
-name: Review diff with Smarty Pants
+name: Review diff with SomeNodes
 on: pull_request
 jobs:
   review:

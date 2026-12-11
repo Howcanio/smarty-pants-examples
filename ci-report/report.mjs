@@ -1,4 +1,4 @@
-// Smarty Pants CI report: turns failing tests into one sticky pull-request comment.
+// SomeNodes CI report: turns failing tests into one sticky pull-request comment.
 // No dependencies. Reads JUnit XML and/or an xcodebuild / swift test log; never prints the token.
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join } from "node:path";

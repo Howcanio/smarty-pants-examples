@@ -18,6 +18,6 @@ done
 want claude-code/skills/smartypants/SKILL.md < plugins/smartypants/skills/smartypants/SKILL.md
 rules=rules/smartypants-rules.md
 want rules/codex/AGENTS.md < "$rules"
-{ printf -- '---\ndescription: Using Smarty Pants for cheap exact open-model AI calls, half-price batches, sealed workspaces and Mac runners\nglobs:\nalwaysApply: false\n---\n\n'; cat "$rules"; } | want rules/cursor/.cursor/rules/smartypants.mdc
-{ printf -- '---\napplyTo: "**"\ndescription: Using Smarty Pants for cheap exact open-model AI calls, half-price batches, sealed workspaces and Mac runners\n---\n\n'; cat "$rules"; } | want rules/copilot/.github/instructions/smartypants.instructions.md
+{ printf -- '---\ndescription: Using SomeNodes for cheap exact open-model AI calls, half-price batches, sealed workspaces and Mac runners\nglobs:\nalwaysApply: false\n---\n\n'; cat "$rules"; } | want rules/cursor/.cursor/rules/smartypants.mdc
+{ printf -- '---\napplyTo: "**"\ndescription: Using SomeNodes for cheap exact open-model AI calls, half-price batches, sealed workspaces and Mac runners\n---\n\n'; cat "$rules"; } | want rules/copilot/.github/instructions/smartypants.instructions.md
 exit $bad

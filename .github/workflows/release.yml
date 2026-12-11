@@ -25,4 +25,4 @@ jobs:
           git tag -f "$VERSION" && git tag -f "$MAJOR"
           git push -f origin "refs/tags/$VERSION" "refs/tags/$MAJOR"
           gh release view "$VERSION" >/dev/null 2>&1 || gh release create "$VERSION" --title "$VERSION" \
-            --notes "Smarty Pants prompt action (uses: Howcanio/smarty-pants-examples@$MAJOR), framework examples and the Claude Code skill."
+            --notes "SomeNodes prompt action (uses: Howcanio/smarty-pants-examples@$MAJOR), framework examples and the Claude Code skill."

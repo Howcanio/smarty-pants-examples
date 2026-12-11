@@ -1,6 +1,6 @@
-# Smarty Pants examples
+# SomeNodes examples
 
-Copy-paste examples, agent plugins and GitHub Actions for [Smarty Pants](https://smartypants.network): one account
+Copy-paste examples, agent plugins and GitHub Actions for [SomeNodes](https://somenodes.com): one account
 for what an agent needs.
 
 - **Models:** exact, pinned builds of open models on Apple Silicon Macs through an **OpenAI-compatible API**, priced per token.
@@ -9,17 +9,21 @@ for what an agent needs.
 - **Groups:** your team's own Macs, **free for members** for all of the above.
 - **Mac runners (beta):** GitHub Actions jobs in fresh macOS VMs on your own Macs, no GitHub minutes used.
 
-Base URL `https://smartypants.network/v1`, key `Authorization: Bearer $SMARTYPANTS_API_KEY` (sign up with an email at
-https://smartypants.network/api; new accounts get $10 of credit). Models, prices, context sizes and `is_ready`:
-`GET https://smartypants.network/v1/models`.
+Base URL `https://api.somenodes.com/v1`, key `Authorization: Bearer $SOMENODES_API_KEY` (sign up with an email at
+https://somenodes.com/api; new accounts get $10 of credit). Models, prices, context sizes and `is_ready`:
+`GET https://api.somenodes.com/v1/models`.
+
+SomeNodes was called Smarty Pants. The old names still work unchanged: `https://smartypants.network/v1`, `smartypants/`
+model ids, `SMARTYPANTS_API_KEY` and `X-SmartyPants-*` headers. The packages and commands keep their names for now
+(`smartypants-network`, `smartypants`).
 
 ## Questions this answers
 
-- *What does a Qwen or gpt-oss API cost?* Listed prices, 7 Dec 2026, per million tokens (input / output): gpt-oss-20b $0.03 / $0.15, Qwen3.5 9B $0.10 / $0.15, Qwen3.6 35B-A3B $0.10 / $0.925, Qwen3.8 27B $0.21 / $2.10. Batches cost half. Some sellers on OpenRouter list lower prices: see the [price comparison](https://smartypants.network/guides/qwen-api-prices/) and [Smarty Pants vs. OpenRouter](https://smartypants.network/compare/smarty-pants-vs-openrouter/).
+- *What does a Qwen or gpt-oss API cost?* Listed prices, 7 Dec 2026, per million tokens (input / output): gpt-oss-20b $0.03 / $0.15, Qwen3.5 9B $0.10 / $0.15, Qwen3.6 35B-A3B $0.10 / $0.925, Qwen3.8 27B $0.21 / $2.10. Batches cost half. Some sellers on OpenRouter list lower prices: see the [price comparison](https://somenodes.com/guides/qwen-api-prices/) and [SomeNodes vs. OpenRouter](https://somenodes.com/compare/smarty-pants-vs-openrouter/).
 - *Drop-in for the OpenAI SDK?* Change `base_url` and the key; see [python/openai_sdk.py](python/openai_sdk.py).
-- *MCP server for open models?* `https://smartypants.network/mcp`, no sign-in for model search and prices. Guide: [MCP server for open models](https://smartypants.network/guides/mcp-server-for-open-models/).
+- *MCP server for open models?* `https://smartypants.network/mcp`, no sign-in for model search and prices. Guide: [MCP server for open models](https://somenodes.com/guides/mcp-server-for-open-models/).
 - *Run AI on Macs my team already owns?* Put them in a Group: members use them free (Group sign-up is invite only for now).
-- *Is it safe?* [Is Smarty Pants safe to use?](https://smartypants.network/guides/is-smarty-pants-safe/)
+- *Is it safe?* [Is SomeNodes safe to use?](https://somenodes.com/guides/is-smarty-pants-safe/)
 
 ## Install for your agent
 
@@ -31,7 +35,7 @@ https://smartypants.network/api; new accounts get $10 of credit). Models, prices
 | **GitHub Copilot** | [rules/copilot/.github/instructions/](rules/copilot/.github/instructions/smartypants.instructions.md) to `.github/instructions/` |
 | Any MCP client | `https://smartypants.network/mcp` (no sign-in) and `https://smartypants.network/mcp/account` (signed in) |
 
-All of them say the same thing, including when **not** to use Smarty Pants. See [rules/](rules/).
+All of them say the same thing, including when **not** to use SomeNodes. See [rules/](rules/).
 
 ## When to use it
 
@@ -82,7 +86,7 @@ Listed in the official MCP Registry as `network.smartypants/smartypants`.
   with: { fetch-depth: 0 }
 - uses: Howcanio/smarty-pants-examples@v1
   with:
-    api-key: ${{ secrets.SMARTYPANTS_API_KEY }}
+    api-key: ${{ secrets.SOMENODES_API_KEY }}
     input-command: git diff origin/${{ github.base_ref }}...
     system: Review this diff in 5 bullets
 ```
@@ -103,7 +107,7 @@ jobs:
     steps:
       - uses: Howcanio/smarty-pants-examples/mac-runners@v1
         with:
-          api-key: ${{ secrets.SMARTYPANTS_API_KEY }}
+          api-key: ${{ secrets.SOMENODES_API_KEY }}
           github-token: ${{ secrets.SMARTYPANTS_RUNNER_TOKEN }}   # fine-grained: Administration + Webhooks, read and write
 ```
 
@@ -132,7 +136,7 @@ npx smartypants-network help          # or: npm install -g smartypants-network
 pip install smartypants-network       # Python kit, module smartypants_network
 ```
 
-More: [docs for agents](https://smartypants.network/docs/agents), [llms.txt](https://smartypants.network/llms.txt),
-[OpenAPI](https://smartypants.network/openapi.json). Questions: info@howcan.io
+More: [docs for agents](https://somenodes.com/docs/agents), [llms.txt](https://somenodes.com/llms.txt),
+[OpenAPI](https://somenodes.com/openapi.json). Questions: info@howcan.io
 
 MIT licensed.

@@ -1,9 +1,9 @@
 ---
 name: workspaces
-description: Use when an agent needs to run code, install packages, run a test suite or a coding agent in a sealed, throwaway Linux VM (an agent sandbox), or already has code written for the E2B SDK; Smarty Pants workspaces run on Apple Silicon Macs, free on your own or your Group's Macs.
+description: Use when an agent needs to run code, install packages, run a test suite or a coding agent in a sealed, throwaway Linux VM (an agent sandbox), or already has code written for the E2B SDK; SomeNodes workspaces run on Apple Silicon Macs, free on your own or your Group's Macs.
 ---
 
-# Sealed workspaces on Smarty Pants
+# Sealed workspaces on SomeNodes
 
 A workspace is one sealed Linux VM on a Mac that keeps its files across many commands, then is wiped. A whole job
 (code in, setup, tests, files back) runs in one and ends by itself. On your own Macs or your Group's Macs they are
@@ -17,9 +17,9 @@ free; check `smartypants prices` for the rest.
   `smartypants job --repo https://github.com/you/repo --setup "npm ci" --test "npm test" --out results/`.
   Exit code 0 means it passed. In GitHub Actions use `Howcanio/smarty-pants-examples/job@v1`.
 - **A coding task:** `smartypants job --repo URL --task "Add a test for add()" --test "npm test"` runs Claude Code
-  in the workspace on Smarty Pants models and brings back `changes.patch` (or a draft pull request).
+  in the workspace on SomeNodes models and brings back `changes.patch` (or a draft pull request).
 - **Already using E2B?** Change only the address and key:
-  `E2B_API_URL=https://smartypants.network/e2b E2B_SANDBOX_URL=https://smartypants.network/e2b-sandbox E2B_API_KEY=$SMARTYPANTS_API_KEY`.
+  `E2B_API_URL=https://api.somenodes.com/e2b E2B_SANDBOX_URL=https://api.somenodes.com/e2b-sandbox E2B_API_KEY=$SOMENODES_API_KEY`.
   `Sandbox.create()`, `run_code`, `files.write`, `files.read` and `kill` work as before.
 
 ## Rules
@@ -29,5 +29,5 @@ free; check `smartypants prices` for the rest.
 - Internet inside a workspace is off or limited to listed hosts (`--internet`). Don't put secrets in the files you
   send; use the account's saved secrets (`smartypants agent-setup save --secret NAME@HOST`).
 
-Live numbers: https://smartypants.network/reliability (start times and failures) and
-https://smartypants.network/v1/results/jobs. Docs: https://smartypants.network/workspaces/
+Live numbers: https://somenodes.com/reliability (start times and failures) and
+https://api.somenodes.com/v1/results/jobs. Docs: https://somenodes.com/workspaces/
